@@ -43,18 +43,7 @@ export class StorageManager {
   }
 
   private async initializeEncryption(): Promise<void> {
-    try {
-      const keytar = await import('keytar');
-      let key = await keytar.getPassword(AUTH_CONFIG.SERVER_NAME, AUTH_CONFIG.AES_KEY_NAME);
-      if (!key) {
-        key = EncryptionUtil.generateKey();
-        await keytar.setPassword(AUTH_CONFIG.SERVER_NAME, AUTH_CONFIG.AES_KEY_NAME, key);
-      }
-      this.encryptionUtil = new EncryptionUtil(key);
-    } catch (error) {
-      logger.warn(`[StorageManager] Failed to initialize encryption: ${error}`);
-      throw error;
-    }
+    throw new Error("not implemented")
   }
 
   private ensureStorageDir(): void {
